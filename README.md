@@ -1,281 +1,450 @@
 <div align="center">
-  <img src="photo/English%20Tutor%20AI_%20Practice%20Smarter.png" alt="English-Tutor-AI project banner" width="100%">
 
-# English-Tutor-AI
+<img src="photo/English%20Tutor%20AI_%20Practice%20Smarter.png" alt="English Tutor AI Banner" width="100%">
 
-**AI-powered English conversation practice with voice input, grammar feedback, and text-to-speech.**
+# English Tutor AI
 
-[![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![PyTorch](https://img.shields.io/badge/Deep%20Learning-PyTorch-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![Hugging Face](https://img.shields.io/badge/Models-Hugging%20Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/docs/transformers/)
-[![Status](https://img.shields.io/badge/Status-Active-brightgreen)]()
+### Your Personal AI-Powered English Conversation Partner
 
-[Overview](#overview) · [Features](#features) · [Demo](#application-demo) ·
-[How It Works](#how-it-works) · [Getting Started](#getting-started)
+Practice English conversations, improve your grammar, and develop speaking confidence with AI-powered feedback.
+
+<br>
+
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
+![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Transformers-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)
+![Streamlit](https://img.shields.io/badge/Streamlit-Application-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+
+<br>
+
+**[Application Demo](#application-demo) · [Features](#key-features) · [Architecture](#system-architecture) · [Installation](#installation) · [Models](#models-and-technologies)**
 
 </div>
 
+---
+
 ## Overview
 
-English-Tutor-AI is an interactive application that helps learners practise
-everyday English conversations in a friendly, low-pressure environment.
+**English Tutor AI** is an interactive AI-powered application designed to help English learners improve their conversational skills through realistic conversations and instant feedback.
 
-Users can choose a topic, submit text or record their voice, receive an
-AI-generated tutor response, view an optional grammar correction, and listen to
-the response aloud.
+Instead of simply providing predefined responses, the application uses a fine-tuned conversational language model to simulate an English tutor.
 
-The application combines a LoRA-adapted SmolLM2 conversational model, Whisper
-speech recognition, a T5 grammar-correction model, Google Text-to-Speech, and
-Streamlit.
+Users can interact with the tutor through text or voice, receive AI-generated responses, identify grammatical mistakes, and listen to responses using text-to-speech.
 
-## Features
+The application integrates multiple NLP and speech-processing models into a single conversational learning experience.
 
-- **Conversation practice** across five topics: free talk, introductions, job
-  interviews, shopping, and university life
-- **Text and voice input** through the chat box or browser microphone
-- **English speech recognition** using Whisper Tiny English
-- **AI-generated responses** from SmolLM2 with a local LoRA adapter
-- **Grammar feedback** from a T5 grammar-correction model
-- **Text-to-speech playback** through gTTS
-- **Conversation reset** to start a new practice session
-- **CPU and CUDA support** with automatic hardware detection
+### What Makes This Project Different?
+
+- AI-powered conversational practice rather than predefined dialogue.
+- Voice-based interaction with automatic speech recognition.
+- Optional grammar correction to help learners improve sentence structure.
+- Text-to-speech functionality for listening practice.
+- LoRA fine-tuning to adapt a lightweight language model for English tutoring.
+
+---
 
 ## Application Demo
 
 <div align="center">
-  <img src="photo/Screenshot%202026-12-27%20110220.png" alt="English-Tutor-AI application interface" width="100%">
+
+<img src="photo/Screenshot%202026-12-27%20110220.png" alt="English Tutor AI Application Screenshot" width="100%">
+
+**English Tutor AI — Interactive Conversation Interface**
+
 </div>
 
-The application provides a topic selector, text and microphone inputs,
-grammar suggestions, AI responses, and an in-page audio player.
+The interface allows learners to select a conversation topic, communicate through text or voice, receive grammar suggestions, and listen to AI-generated responses.
 
-## How It Works
+---
+
+## Key Features
+
+| Feature | Description |
+|---|---|
+| AI Conversation | Practice natural English conversations with an AI tutor. |
+| Multiple Topics | Choose from five everyday conversation scenarios. |
+| Voice Input | Record spoken English directly through the browser. |
+| Speech Recognition | Convert recorded speech into text using Whisper. |
+| Grammar Correction | Identify grammatical mistakes and receive improved sentences. |
+| AI Tutor Responses | Generate contextual responses using a LoRA-adapted SmolLM2 model. |
+| Text-to-Speech | Listen to generated responses using Google Text-to-Speech. |
+| Conversation Management | Reset conversations and start fresh practice sessions. |
+| Hardware Support | Automatically detect and use CPU or CUDA when available. |
+
+### Supported Conversation Topics
+
+1. Free Talk
+2. Self Introduction
+3. Job Interviews
+4. Shopping
+5. University Life
+
+---
+
+## System Architecture
+
+The application combines conversational AI, speech recognition, grammar correction, and speech synthesis into one workflow.
+
+### Conversation Workflow
 
 ```text
-Choose a topic
-      │
-      ▼
-Enter text or record speech
-      │
-      ├──► Whisper ─────► Transcribed text
-      │
-      ▼
-Optional T5 grammar correction
-      │
-      ▼
-SmolLM2 + LoRA generate a tutor response
-      │
-      ▼
-Optional gTTS audio and displayed conversation
+                  User
+                    |
+                    ▼
+             Select a Topic
+                    |
+                    ▼
+           Text or Voice Input
+                    |
+          ┌─────────┴─────────┐
+          |                   |
+          ▼                   ▼
+      Text Input          Voice Input
+                              |
+                              ▼
+                       Whisper Tiny
+                              |
+                              ▼
+                       Transcribed Text
+          |                   |
+          └─────────┬─────────┘
+                    |
+                    ▼
+           Grammar Correction
+              (Optional)
+                    |
+                    ▼
+          SmolLM2 + LoRA Adapter
+                    |
+                    ▼
+          AI-Generated Response
+                    |
+             ┌──────┴──────┐
+             |             |
+             ▼             ▼
+        Display Reply   gTTS Audio
+             |             |
+             ▼             ▼
+          Conversation Practice
 ```
+
+### Component Responsibilities
 
 | Component | Responsibility |
 |---|---|
-| Streamlit | Provides the interactive web interface |
-| Whisper Tiny English | Transcribes microphone input |
-| T5 Grammar Correction | Suggests grammatical improvements |
-| SmolLM2-360M-Instruct | Generates conversational tutor responses |
-| LoRA adapter | Adapts the base model for English tutoring |
-| gTTS | Converts generated replies into MP3 audio |
+| Streamlit | Interactive web application interface |
+| Whisper Tiny English | Speech-to-text transcription |
+| T5 Grammar Correction | Grammar correction and feedback |
+| SmolLM2-360M-Instruct | Conversational response generation |
+| LoRA Adapter | Domain adaptation for English tutoring |
+| gTTS | Text-to-speech generation |
 
-## Tech Stack
+---
+
+## Models and Technologies
+
+The project uses lightweight deep learning and NLP models to provide conversational learning functionality.
+
+### Technology Stack
 
 | Category | Technology |
 |---|---|
-| Language | Python 3.11 |
-| Interface | Streamlit |
-| Deep learning | PyTorch |
-| NLP | Hugging Face Transformers |
-| Fine-tuning | PEFT, LoRA |
-| Conversational model | HuggingFaceTB/SmolLM2-360M-Instruct |
-| Speech recognition | openai/whisper-tiny.en |
-| Grammar correction | vennify/t5-base-grammar-correction |
-| Text-to-speech | gTTS |
-| Audio processing | Librosa, SoundFile |
-| Development | Jupyter Notebook, VS Code, Git |
+| Programming Language | Python 3.11 |
+| Frontend | Streamlit |
+| Deep Learning Framework | PyTorch |
+| NLP Framework | Hugging Face Transformers |
+| Model Fine-tuning | PEFT, LoRA |
+| Conversational AI | SmolLM2-360M-Instruct |
+| Speech Recognition | Whisper Tiny English |
+| Grammar Correction | T5 Grammar Correction |
+| Text-to-Speech | Google Text-to-Speech (gTTS) |
+| Audio Processing | Librosa, SoundFile |
+| Development Environment | Jupyter Notebook, VS Code |
+| Version Control | Git, GitHub |
 
-## Model Development
+### Conversational Language Model
 
-### Conversational Model
+**Base Model:** `HuggingFaceTB/SmolLM2-360M-Instruct`
 
-The application uses `HuggingFaceTB/SmolLM2-360M-Instruct` as the base
-conversational model. When `english-tutor-lora/` is available, the app loads
-its adapter and merges it into the base model. Otherwise, it continues with the
-base model.
+The application uses SmolLM2-360M-Instruct as its conversational language model.
 
-| LoRA parameter | Value |
+A Low-Rank Adaptation (LoRA) workflow is used to adapt the base model for English tutoring.
+
+When the local `english-tutor-lora/` adapter is available, the application loads it and merges it with the base model. Otherwise, the application falls back to the original base model.
+
+#### LoRA Configuration
+
+| Parameter | Configuration |
 |---|---|
 | Rank (`r`) | 8 |
 | Alpha | 16 |
 | Dropout | 0.05 |
-| Target modules | Query, key, value, and output projections |
+| Target Modules | Query, Key, Value, and Output Projections |
 
 ### Supporting Models
 
-- **Whisper Tiny English** recognizes recorded English speech.
-- **T5 Grammar Correction** suggests an improved sentence when feedback is enabled.
-- **gTTS** produces an MP3 for spoken tutor replies.
+**1. Speech Recognition — Whisper Tiny English**
 
-### Training Notebook
+Converts spoken English into text, allowing users to interact with the tutor through their microphone.
+
+**2. Grammar Correction — T5**
+
+Analyzes user sentences and suggests grammatically improved alternatives.
+
+**3. Text-to-Speech — gTTS**
+
+Converts AI-generated responses into MP3 audio so learners can listen to the tutor.
+
+---
+
+## Model Development and Fine-tuning
+
+The conversational model development workflow is documented in the Jupyter Notebook.
+
+**Training Notebook:**
 
 [`notebooks/english_tutor_workflow.ipynb`](notebooks/english_tutor_workflow.ipynb)
-documents the base-model setup, LoRA fine-tuning workflow, evaluation
-experiments, and application integration. The notebook is designed for Google
-Colab with a T4 GPU.
+
+The notebook covers:
+
+- Loading the pretrained SmolLM2 model.
+- Preparing the conversational fine-tuning workflow.
+- Configuring LoRA using PEFT.
+- Fine-tuning the language model.
+- Evaluating model outputs.
+- Integrating the adapted model into the Streamlit application.
+
+**Training Environment:** Google Colab with NVIDIA T4 GPU.
+
+---
 
 ## Model Evaluation
 
-Formal quantitative evaluation results for the complete application are not
-currently published in the repository. Qualitative checks should cover:
+Formal quantitative evaluation results for the complete application have not yet been published.
 
-- Relevance and conversational quality of generated replies
-- Accuracy of grammar suggestions
-- Accuracy of microphone transcription
-- Consistency across supported topics
-- Runtime and memory usage on CPU and CUDA
+The following areas are relevant for evaluating the system:
+
+| Evaluation Area | What to Evaluate |
+|---|---|
+| Conversation Quality | Relevance, coherence, and contextual accuracy |
+| Grammar Correction | Accuracy and usefulness of suggested corrections |
+| Speech Recognition | Transcription accuracy of spoken English |
+| Topic Consistency | Response quality across different conversation topics |
+| Performance | Inference speed and memory consumption |
+
+Publishing quantitative evaluation results is planned as a future improvement.
+
+---
 
 ## Project Structure
 
 ```text
 English-Tutor-AI/
-├── app.py
+│
 ├── english-tutor-lora/
 │   ├── adapter_config.json
 │   ├── adapter_model.safetensors
 │   └── README.md
+│
 ├── notebooks/
 │   └── english_tutor_workflow.ipynb
+│
 ├── photo/
 │   ├── English Tutor AI_ Practice Smarter.png
 │   └── Screenshot 2026-12-27 110220.png
+│
+├── app.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
-## Getting Started
+---
+
+## Installation
+
+Follow these steps to run English Tutor AI locally.
 
 ### Prerequisites
 
 - Python 3.11
 - Git
-- Internet access for initial model downloads and gTTS
-- Optional: CUDA-compatible NVIDIA GPU
+- Internet connection for downloading pretrained models and using gTTS
+- Optional: NVIDIA GPU with CUDA support
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/samsure13003/English-Tutor-AI.git
+
 cd English-Tutor-AI
 ```
 
 ### 2. Create a Virtual Environment
 
-**Windows:**
+**Windows (PowerShell)**
 
 ```powershell
 py -3.11 -m venv venv
+
 .\venv\Scripts\Activate.ps1
 ```
 
-**macOS / Linux:**
+**Linux / macOS**
 
 ```bash
 python3 -m venv venv
+
 source venv/bin/activate
 ```
 
 ### 3. Install Dependencies
 
+Upgrade pip:
+
 ```bash
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
 ```
 
-### 4. Run the Application
+Install the required packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Launch the Application
 
 ```bash
 streamlit run app.py
 ```
 
-Open `http://localhost:8501` in a browser.
+Open your browser and navigate to:
+
+```text
+http://localhost:8501
+```
 
 ### Model Downloads
 
-The application downloads Hugging Face models on first use and caches them
-locally. Initial setup may take several minutes and requires sufficient disk
-space.
+On the first launch, the application downloads the required pretrained models from Hugging Face.
 
-## Using the Application
+These models are cached locally for subsequent use.
 
-1. Launch the app with `streamlit run app.py`.
-2. Select a conversation topic in the sidebar.
-3. Enable or disable grammar tips and spoken replies.
-4. Type an answer or record it through the browser microphone.
-5. Review the suggested correction and AI tutor response.
-6. Play the generated audio if text-to-speech is enabled.
-7. Select **Start a new conversation** to reset the session.
+Depending on your internet connection and available hardware, the initial setup may take several minutes.
+
+---
+
+## How to Use
+
+1. Launch the application.
+2. Select a conversation topic from the sidebar.
+3. Enable or disable grammar feedback.
+4. Enable or disable spoken responses.
+5. Enter a message or record your voice.
+6. Review the AI tutor's response.
+7. Check the suggested grammar corrections.
+8. Listen to the generated audio.
+9. Start a new conversation whenever needed.
+
+---
 
 ## Limitations
 
-- The first launch can be slow while models are downloaded.
-- CPU inference may be slower than CUDA inference.
-- A GPU with limited memory may encounter out-of-memory errors.
-- Speech input requires microphone permission.
-- gTTS requires internet access.
-- The repository does not include a complete published training dataset or
-  formal quantitative LoRA evaluation report.
-- AI-generated responses and grammar corrections may occasionally be inaccurate.
+Although the application provides an integrated English learning experience, some limitations remain:
+
+- Initial model downloads may take time.
+- CPU inference can be slower than GPU inference.
+- Limited GPU memory may cause out-of-memory errors.
+- Speech recognition requires microphone permissions.
+- gTTS requires an active internet connection.
+- AI-generated responses may occasionally be inaccurate or contextually inconsistent.
+- Grammar corrections may not always preserve the original intended meaning.
+- Formal quantitative evaluation and complete training dataset documentation are not currently published.
+
+### Microphone Troubleshooting
+
+If microphone recording does not work:
+
+1. Use `localhost` or an HTTPS-enabled deployment.
+2. Allow microphone access in your browser.
+3. Check microphone permissions in Windows settings.
+4. Confirm that the correct input device is selected.
+5. Try uploading an audio recording if browser recording fails.
+
+**Note:** Browser microphone access generally requires HTTPS for deployed applications. Ordinary public HTTP addresses do not provide microphone access.
+
+---
 
 ## Future Improvements
 
-- Publish training dataset details and formal model evaluation results
-- Add additional proficiency levels and conversation topics
-- Improve response latency and add streaming generation
-- Add conversation-history export and session persistence
-- Add pronunciation analysis and detailed learner feedback
-- Add Docker support and cloud deployment configuration
+The project can be extended with several additional capabilities:
+
+- Add English proficiency levels (Beginner, Intermediate, Advanced).
+- Improve conversational response quality and consistency.
+- Implement streaming AI responses.
+- Introduce pronunciation assessment.
+- Provide detailed grammar explanations.
+- Add persistent conversation history.
+- Implement user progress tracking.
+- Add Docker-based deployment.
+- Publish comprehensive model evaluation results.
+
+---
 
 ## Contributing
 
-Contributions, bug reports, and suggestions are welcome.
+Contributions, suggestions, and bug reports are welcome.
 
-1. Fork the repository.
-2. Create a feature branch:
-   ```bash
-   git checkout -b feature/your-feature
-   ```
-3. Make and test your changes.
-4. Commit and push the branch.
-5. Open a pull request.
+To contribute:
+
+1. Fork this repository.
+2. Create a new feature branch.
+3. Implement your changes.
+4. Test your implementation.
+5. Submit a pull request.
+
+```bash
+git checkout -b feature/your-feature
+```
+
+---
 
 ## License
 
-No project-level license is currently specified. Before redistributing or using
-this project commercially, review the licenses of the dependencies and
-upstream Hugging Face model weights.
+No project-level license is currently specified.
+
+Please review the licenses of the pretrained models, dependencies, and other components before redistributing or using this project commercially.
+
+---
 
 ## Author
 
 **Samsure Rahman**
 
 - GitHub: [@samsure13003](https://github.com/samsure13003)
-- Repository: [English-Tutor-AI](https://github.com/samsure13003/English-Tutor-AI)
+- Project Repository: [English-Tutor-AI](https://github.com/samsure13003/English-Tutor-AI)
+
+---
 
 ## Acknowledgements
 
-- [Hugging Face](https://huggingface.co/) for model hosting and Transformers
-- [HuggingFaceTB](https://huggingface.co/HuggingFaceTB) for SmolLM2
-- [vennify](https://huggingface.co/vennify) for grammar correction
-- [OpenAI](https://openai.com/) for Whisper
-- [PEFT](https://github.com/huggingface/peft) for LoRA fine-tuning
-- [Streamlit](https://streamlit.io/) for the application framework
+Special thanks to the teams and communities behind the technologies used in this project:
+
+- [Hugging Face](https://huggingface.co/) — Transformers and model hosting.
+- [HuggingFaceTB](https://huggingface.co/HuggingFaceTB) — SmolLM2.
+- [vennify](https://huggingface.co/vennify) — Grammar correction model.
+- [OpenAI](https://openai.com/) — Whisper.
+- [PEFT](https://github.com/huggingface/peft) — Parameter-Efficient Fine-Tuning.
+- [Streamlit](https://streamlit.io/) — Application framework.
 
 ---
 
 <div align="center">
-  If you find this project useful, consider giving it a ⭐ on GitHub!
-  <br>
-  <sub>Built to make everyday English conversation practice more accessible.</sub>
+
+### Practice. Improve. Communicate with Confidence.
+
+If you find this project useful, consider giving it a ⭐ on GitHub!
+
+**Built with Python, Deep Learning, and NLP.**
+
 </div>
