@@ -17,7 +17,7 @@ Practice English conversations, improve your grammar, and develop speaking confi
 
 <br>
 
-**[Application Demo](#application-demo) · [Features](#key-features) · [Architecture](#system-architecture) · [Installation](#installation) · [Models](#models-and-technologies)**
+**[Open the live app](https://english-tutor-ai-5gxqqdaetjyke8hn7zs65j.streamlit.app/) · [Application Demo](#application-demo) · [Features](#key-features) · [Architecture](#system-architecture) · [Installation](#installation) · [Models](#models-and-technologies)**
 
 </div>
 
@@ -46,6 +46,8 @@ The application integrates multiple NLP and speech-processing models into a sing
 ## Application Demo
 
 <div align="center">
+
+[**Launch English Tutor AI**](https://english-tutor-ai-5gxqqdaetjyke8hn7zs65j.streamlit.app/)
 
 <img src="photo/Screenshot%202026-12-27%20110220.png" alt="English Tutor AI Application Screenshot" width="100%">
 
