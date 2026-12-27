@@ -13,7 +13,7 @@ Practice English conversations, improve your grammar, and develop speaking confi
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
 ![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Transformers-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)
-![Streamlit](https://img.shields.io/badge/Streamlit-Application-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Streamlit](https://english-tutor-ai-5gxqqdaetjyke8hn7zs65j.streamlit.app/?style=for-the-badge&logo=streamlit&logoColor=white)
 
 <br>
 
