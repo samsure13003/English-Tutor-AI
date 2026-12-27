@@ -1,0 +1,8 @@
+streamlit
+torch
+transformers
+peft
+sentencepiece
+librosa
+soundfile
+gTTS
